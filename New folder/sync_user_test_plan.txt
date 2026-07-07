@@ -1,0 +1,31 @@
+Manual & Automated Test Plan for /api/auth/sync-user
+
+1. Valid token, new user:
+   - Use a valid Auth0 access token for a user not in DB.
+   - POST to /api/auth/sync-user with minimal body (fields can be omitted).
+   - Expect 200, { success: true, user: ... } with correct user info.
+
+2. Valid token, existing user update:
+   - Use a valid Auth0 access token for a user already in DB.
+   - POST to /api/auth/sync-user with changed profile fields in body.
+   - Expect 200, user fields updated, lastLoginAt updated.
+
+3. Invalid token:
+   - Use a malformed or expired token in Authorization header.
+   - Expect 401, error message.
+
+4. Missing bearer token:
+   - Omit Authorization header.
+   - Expect 401, error message.
+
+5. Missing required identity claims:
+   - Use a valid token missing 'sub' or 'email' claim.
+   - Expect 400, error message.
+
+6. Claims conflict with body:
+   - Send body with different email/auth0Id than token claims.
+   - Token claims must win in DB and response.
+
+7. Server error:
+   - Simulate DB down or exception.
+   - Expect 500, error message, no secrets in response.

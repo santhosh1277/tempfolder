@@ -1,0 +1,10 @@
+# Example cURL for /api/auth/sync-user
+curl -X POST \
+  http://localhost:5000/api/auth/sync-user \
+  -H "Authorization: Bearer YOUR_AUTH0_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "firstName": "John",
+    "lastName": "Doe"
+  }'
